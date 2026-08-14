@@ -195,6 +195,13 @@
     }
   }
 
+  function closeMobileDrawer() {
+    const sidebar = document.querySelector('.app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    sidebar?.classList.remove('drawer-open');
+    backdrop?.classList.remove('visible');
+  }
+
   store.subscribe(renderSidebar);
   renderSidebar();
 
@@ -202,11 +209,13 @@
     btn.addEventListener('click', () => {
       const view = btn.getAttribute('data-view') as MainView;
       store.setFilterState({ currentView: view, categoryId: null, selectedTag: null, searchQuery: '' });
+      closeMobileDrawer();
     });
   });
 
-document.getElementById('btn-add-category')?.addEventListener('click', () => {
+  document.getElementById('btn-add-category')?.addEventListener('click', () => {
     document.getElementById('category-modal')?.classList.add('visible');
+    closeMobileDrawer();
   });
 
   // Bottom Menu dropdown
@@ -223,17 +232,20 @@ document.getElementById('btn-add-category')?.addEventListener('click', () => {
       const view = (el as HTMLElement).getAttribute('data-nav') as MainView;
       store.setFilterState({ currentView: view, categoryId: null, selectedTag: null, searchQuery: '' });
       dropdown.classList.remove('visible');
+      closeMobileDrawer();
     });
   });
 
   document.getElementById('sidebar-new-task')?.addEventListener('click', () => {
     dropdown?.classList.remove('visible');
+    closeMobileDrawer();
     const input = document.getElementById('task-title-input') as HTMLInputElement;
     if (input) { input.focus(); input.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
 
   document.getElementById('sidebar-add-category')?.addEventListener('click', () => {
     dropdown?.classList.remove('visible');
+    closeMobileDrawer();
     document.getElementById('category-modal')?.classList.add('visible');
   });
 </script>

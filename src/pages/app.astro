@@ -33,13 +33,16 @@ import { HOMEPAGE_TITLE, HOMEPAGE_DESCRIPTION, webAppJsonLd } from '../lib/seo';
 
 
 			<!-- Main Application Shell -->
-			<div class="mx-auto flex w-full max-w-7xl flex-1 flex-col lg:flex-row">
+			<div class="mx-auto flex w-full max-w-7xl flex-1 flex-col lg:flex-row relative">
 				
+				<!-- Sidebar Drawer Backdrop Overlay (Mobile/Tablet) -->
+				<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
 				<!-- Left Sidebar Navigation -->
 				<Sidebar />
 
 				<!-- Main Content View -->
-<main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full">
+				<main class="flex-1 p-3 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full min-w-0">
 					
 					<!-- Home / Dashboard View -->
 					<HomeView />
@@ -211,6 +214,13 @@ import { HOMEPAGE_TITLE, HOMEPAGE_DESCRIPTION, webAppJsonLd } from '../lib/seo';
   document.getElementById('bottom-add-category')?.addEventListener('click', () => {
     sheet?.classList.remove('visible');
     document.getElementById('category-modal')?.classList.add('visible');
+  });
+
+  // Sidebar backdrop overlay close
+  const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+  sidebarBackdrop?.addEventListener('click', () => {
+    document.querySelector('.app-sidebar')?.classList.remove('drawer-open');
+    sidebarBackdrop.classList.remove('visible');
   });
 
   // Sync active state on bottom nav
