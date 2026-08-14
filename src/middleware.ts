@@ -23,7 +23,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const url = new URL(context.request.url);
 
   // HTTPS enforcement in production
-  if (process.env.NODE_ENV === 'production' && url.protocol === 'http:') {
+  // Check X-Forwarded-Proto to avoid redirect loops on platforms like Render
+  // that terminate SSL at the proxy level and forward requests internally as http://
+  const proto = context.request.headers.get('x-forwarded-proto');
+  const isHttps = url.protocol === 'https:' || proto === 'https';
+  if (process.env.NODE_ENV === 'production' && !isHttps) {
     const httpsUrl = `https://${url.host}${url.pathname}${url.search}`;
     return new Response(null, {
       status: 301,
