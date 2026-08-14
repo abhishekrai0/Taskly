@@ -1,0 +1,224 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import TaskInput from '../components/TaskInput.astro';
+import TaskList from '../components/TaskList.astro';
+import AnalyticsView from '../components/AnalyticsView.astro';
+import HomeView from '../components/HomeView.astro';
+import TaskDetailModal from '../components/TaskDetailModal.astro';
+import ShortcutsModal from '../components/ShortcutsModal.astro';
+import CategoryModal from '../components/CategoryModal.astro';
+
+import { HOMEPAGE_TITLE, HOMEPAGE_DESCRIPTION, webAppJsonLd } from '../lib/seo';
+---
+
+<Layout
+	title={HOMEPAGE_TITLE}
+	description={HOMEPAGE_DESCRIPTION}
+	canonicalPath="/app"
+	ogType="website"
+	jsonLd={[webAppJsonLd()]}
+>
+	<div class="relative min-h-screen flex flex-col bg-mesh-gradient">
+
+		<!-- Application Shell -->
+		<div id="app-shell" class="flex flex-col flex-1">
+
+			<!-- Header -->
+			<Header />
+
+			<!-- Primary heading for search engines (visually hidden) -->
+			<h1 class="sr-only">Taskly — Free Online Todo List &amp; Task Manager App</h1>
+
+
+			<!-- Main Application Shell -->
+			<div class="mx-auto flex w-full max-w-7xl flex-1 flex-col lg:flex-row">
+				
+				<!-- Left Sidebar Navigation -->
+				<Sidebar />
+
+				<!-- Main Content View -->
+<main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full">
+					
+					<!-- Home / Dashboard View -->
+					<HomeView />
+
+					<!-- Task Creation Input -->
+					<TaskInput />
+
+					<!-- Task List View -->
+					<TaskList />
+
+					<!-- Analytics View -->
+					<AnalyticsView />
+
+				</main>
+			</div>
+
+			<!-- Bottom Navigation Bar (mobile) -->
+			<nav class="bottom-nav" id="bottom-nav">
+				<button class="bottom-nav-item" data-nav="home">
+					<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/></svg>
+					<span>Home</span>
+				</button>
+				<button class="bottom-nav-item" data-nav="inbox">
+					<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
+					<span>Inbox</span>
+				</button>
+				<button class="bottom-nav-item" data-nav="today">
+					<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+					<span>Today</span>
+				</button>
+				<button class="bottom-nav-item" data-nav="upcoming">
+					<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+					<span>Upcoming</span>
+				</button>
+				<button class="bottom-nav-item" data-nav="analytics">
+					<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+					<span>Analytics</span>
+				</button>
+				<!-- Menu toggle (opens bottom sheet) -->
+				<button class="bottom-nav-item bottom-nav-menu" id="bottom-nav-menu-btn">
+					<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+					<span>Menu</span>
+				</button>
+			</nav>
+
+			<!-- Bottom Sheet Menu -->
+			<div class="bottom-sheet" id="bottom-sheet">
+				<div class="bottom-sheet-overlay" id="bottom-sheet-overlay"></div>
+				<div class="bottom-sheet-panel">
+					<div class="bottom-sheet-handle"></div>
+					<div class="bottom-sheet-title">Quick Actions</div>
+					<button class="dropdown-item" data-nav="home">🏠 Home</button>
+					<button class="dropdown-item" data-nav="inbox">📥 Inbox</button>
+					<button class="dropdown-item" data-nav="today">📅 Today</button>
+					<button class="dropdown-item" data-nav="upcoming">⚡ Upcoming</button>
+					<button class="dropdown-item" data-nav="completed">✅ Completed</button>
+					<button class="dropdown-item" data-nav="analytics">📊 Analytics</button>
+					<div class="dropdown-divider"></div>
+					<a href="/" class="dropdown-item" style="text-decoration:none;">📈 Full Dashboard</a>
+					<button class="dropdown-item" id="bottom-new-task">➕ New Task</button>
+					<button class="dropdown-item" id="bottom-add-category">📁 Add Category</button>
+				</div>
+			</div>
+
+			<!-- SEO Content Section -->
+			<section class="seo-section" aria-label="About Taskly">
+				<div class="seo-section-inner">
+					<div class="seo-content">
+						<h2>Taskly: The Free Online Todo List &amp; Task Manager App</h2>
+						<p>
+							Taskly is a fast, free online to&nbsp;do&nbsp;list and task manager app built for busy people in the US who
+							want to organize daily tasks without bloated software. Create to&nbsp;do&nbsp;lists in seconds, set due dates,
+							prioritize what matters, break big work into subtasks, and watch your completion rate climb in the built-in
+							productivity analytics.
+						</p>
+						<p>
+							Create a free account in seconds and your task list is saved to the cloud automatically — sign in from any
+							device and your to&nbsp;do&nbsp;list is right where you left it. It&rsquo;s the simplest way to manage your day,
+							plan your week, and get more done.
+						</p>
+					</div>
+					<div class="seo-feature-grid">
+						<a class="seo-feature-card" href="/features">
+							<span class="seo-feature-icon">☑️</span>
+							<h3>Smart todo list &amp; priorities</h3>
+							<p>Tag tasks urgent, high, medium, or low and sort your task list by due date or priority.</p>
+						</a>
+						<a class="seo-feature-card" href="/features">
+							<span class="seo-feature-icon">📅</span>
+							<h3>Daily planner with due dates</h3>
+							<p>Plan today, tomorrow, and the week ahead. Stay on top of upcoming deadlines.</p>
+						</a>
+						<a class="seo-feature-card" href="/features">
+							<span class="seo-feature-icon">📊</span>
+							<h3>Productivity tracker</h3>
+							<p>See your completion rate, streak, and overdue tasks to keep your workflow on track.</p>
+						</a>
+						<a class="seo-feature-card" href="/features">
+							<span class="seo-feature-icon">🔒</span>
+							<h3>Free &amp; synced task manager</h3>
+							<p>Free forever. Your tasks sync to your account so your list is always backed up.</p>
+						</a>
+					</div>
+					<nav class="seo-links" aria-label="Learn more">
+						<a href="/features">Task Manager Features</a>
+						<a href="/how-to-organize-tasks">How to Organize Daily Tasks</a>
+						<a href="/how-to-prioritize-tasks">How to Prioritize Tasks</a>
+						<a href="/faq">FAQ</a>
+					</nav>
+				</div>
+			</section>
+
+			<!-- Footer -->
+			<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 py-4 text-center text-xs text-[var(--text-muted)]">
+				<div class="mx-auto max-w-7xl px-4 flex items-center justify-between">
+					<span>Taskly — free online todo list &amp; task manager app</span>
+					<div class="flex items-center gap-3">
+						<a href="/features" class="hover:text-[var(--text-primary)] transition">Features</a>
+						<a href="/privacy" class="hover:text-[var(--text-primary)] transition">Privacy</a>
+					</div>
+				</div>
+			</footer>
+
+			<!-- Modals -->
+			<TaskDetailModal />
+			<ShortcutsModal />
+			<CategoryModal />
+
+		</div>
+	</div>
+</Layout>
+
+
+
+<script>
+  import { store } from '../lib/store';
+
+  store.init();
+
+  function navigate(view: string) {
+    store.setFilterState({ currentView: view as any, categoryId: null, selectedTag: null, searchQuery: '' });
+  }
+
+  // Bottom nav items
+  document.querySelectorAll('.bottom-nav-item[data-nav]').forEach(el => {
+    el.addEventListener('click', () => navigate(el.getAttribute('data-nav')!));
+  });
+
+  // Bottom sheet menu
+  const menuBtn = document.getElementById('bottom-nav-menu-btn');
+  const sheet = document.getElementById('bottom-sheet');
+  const overlay = document.getElementById('bottom-sheet-overlay');
+  menuBtn?.addEventListener('click', () => sheet?.classList.add('visible'));
+  overlay?.addEventListener('click', () => sheet?.classList.remove('visible'));
+
+  sheet?.querySelectorAll('[data-nav]').forEach(el => {
+    el.addEventListener('click', () => {
+      navigate(el.getAttribute('data-nav')!);
+      sheet.classList.remove('visible');
+    });
+  });
+
+  document.getElementById('bottom-new-task')?.addEventListener('click', () => {
+    sheet?.classList.remove('visible');
+    const input = document.getElementById('task-title-input') as HTMLInputElement;
+    if (input) { input.focus(); input.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+
+  document.getElementById('bottom-add-category')?.addEventListener('click', () => {
+    sheet?.classList.remove('visible');
+    document.getElementById('category-modal')?.classList.add('visible');
+  });
+
+  // Sync active state on bottom nav
+  store.subscribe(() => {
+    const f = store.getFilterState();
+    document.querySelectorAll('.bottom-nav-item[data-nav]').forEach(el => {
+      const active = el.getAttribute('data-nav') === f.currentView;
+      el.classList.toggle('active', active);
+    });
+  });
+</script>

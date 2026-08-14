@@ -1,0 +1,107 @@
+---
+---
+
+<div id="analytics-section" class="analytics-container">
+  
+  <div class="analytics-header">
+    <div>
+      <div class="analytics-title">Productivity Dashboard</div>
+      <div class="analytics-sub">Your real-time task completion insights</div>
+    </div>
+    <div class="streak-badge">🔥 <span id="stat-streak">0</span> Day Streak</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Completion Rate</div>
+      <div class="stat-value" id="stat-rate">0%</div>
+      <div class="stat-bar-track">
+        <div class="stat-bar-fill" id="stat-rate-bar" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Completed</div>
+      <div class="stat-value" id="stat-completed" style="background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">0</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">Tasks finished</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pending</div>
+      <div class="stat-value" id="stat-pending" style="background:linear-gradient(135deg,#3b82f6,#06b6d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">0</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">Tasks remaining</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Overdue</div>
+      <div class="stat-value" id="stat-overdue" style="background:linear-gradient(135deg,#ef4444,#f59e0b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">0</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">Needs attention</div>
+    </div>
+  </div>
+
+  <div class="cat-bars-card">
+    <div class="sidebar-section-label" style="margin-bottom:16px;">Tasks by Category</div>
+    <div id="stat-cat-bars"></div>
+  </div>
+
+</div>
+
+<script>
+  import { store } from '../lib/store';
+
+  function renderAnalytics() {
+    const f = store.getFilterState();
+    const section = document.getElementById('analytics-section');
+    const taskListSection = document.getElementById('task-list-section');
+    const inputWrap = document.getElementById('task-input-wrap');
+
+    if (f.currentView === 'analytics') {
+      section?.classList.add('visible');
+      if (taskListSection) taskListSection.style.display = 'none';
+      if (inputWrap) inputWrap.style.display = 'none';
+    } else {
+      section?.classList.remove('visible');
+      if (taskListSection) taskListSection.style.display = 'block';
+      if (inputWrap) inputWrap.style.display = 'block';
+    }
+
+    const stats = store.getStats();
+    const setEl = (id: string, val: string) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setEl('stat-streak', stats.currentStreak.toString());
+    setEl('stat-rate', `${stats.completionRate}%`);
+    setEl('stat-completed', stats.completedTasks.toString());
+    setEl('stat-pending', stats.pendingTasks.toString());
+    setEl('stat-overdue', stats.overdueCount.toString());
+
+    const rateBar = document.getElementById('stat-rate-bar');
+    if (rateBar) rateBar.style.width = `${stats.completionRate}%`;
+
+    // Category bars
+    const barsEl = document.getElementById('stat-cat-bars');
+    if (barsEl) {
+      const cats = store.getCategories();
+      const tasks = store.getTasks();
+      const maxCount = Math.max(...cats.map(c => tasks.filter(t => t.categoryId === c.id).length), 1);
+      barsEl.innerHTML = '';
+      cats.forEach(cat => {
+        const count = tasks.filter(t => t.categoryId === cat.id).length;
+        const pct = Math.round((count / maxCount) * 100);
+        const div = document.createElement('div');
+        div.className = 'cat-bar-item';
+        div.innerHTML = `
+          <div class="cat-bar-header">
+            <div class="cat-bar-name">
+              <span class="cat-dot" style="background:${cat.color};width:8px;height:8px;border-radius:50%;display:inline-block;"></span>
+              ${cat.name}
+            </div>
+            <span class="cat-bar-count">${count} tasks</span>
+          </div>
+          <div class="cat-bar-track">
+            <div class="cat-bar-fill" style="width:${pct}%;background:${cat.color};"></div>
+          </div>
+        `;
+        barsEl.appendChild(div);
+      });
+    }
+  }
+
+  store.subscribe(renderAnalytics);
+  renderAnalytics();
+</script>

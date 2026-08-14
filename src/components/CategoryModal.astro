@@ -1,0 +1,100 @@
+---
+---
+
+<div
+  id="category-modal"
+  class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs transition-opacity"
+>
+  <div class="relative w-full max-w-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-2xl transition-all">
+    
+    <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+      <h3 class="text-sm font-semibold text-[var(--text-primary)]">Add Custom Category</h3>
+      <button
+        type="button"
+        id="close-category-modal-btn"
+        class="rounded-lg p-1 text-[var(--text-muted)] hover:bg-[var(--bg-canvas-soft-2)] hover:text-[var(--text-primary)]"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <form id="create-category-form" class="mt-4 space-y-4">
+      
+      <div>
+        <label class="block mb-1 text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Category Name</label>
+        <input
+          type="text"
+          id="new-category-name"
+          placeholder="e.g. Marketing, Fitness, Reading"
+          required
+          class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas-soft)] px-3 py-2 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none focus:border-[var(--border-strong)]"
+        />
+      </div>
+
+      <div>
+        <label class="block mb-1.5 text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Category Color</label>
+        <div class="flex items-center gap-2">
+          <input
+            type="color"
+            id="new-category-color"
+            value="#0070f3"
+            class="h-8 w-8 cursor-pointer rounded border border-[var(--border-subtle)] bg-transparent p-0"
+          />
+          <span id="category-color-hex" class="font-mono text-xs text-[var(--text-secondary)]">#0070f3</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border-subtle)]">
+        <button
+          type="button"
+          id="cancel-category-btn"
+          class="rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--bg-canvas-soft-2)] hover:text-[var(--text-primary)]"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="rounded-lg bg-[var(--text-primary)] px-4 py-1.5 text-xs font-semibold text-[var(--bg-canvas)] transition hover:opacity-90 shadow-xs"
+        >
+          Create Category
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+  import { store } from '../lib/store';
+
+  const modal = document.getElementById('category-modal');
+  const closeBtn = document.getElementById('close-category-modal-btn');
+  const cancelBtn = document.getElementById('cancel-category-btn');
+  const form = document.getElementById('create-category-form') as HTMLFormElement;
+  const nameInput = document.getElementById('new-category-name') as HTMLInputElement;
+  const colorInput = document.getElementById('new-category-color') as HTMLInputElement;
+  const hexDisplay = document.getElementById('category-color-hex');
+
+  function closeModal() {
+    modal?.classList.add('hidden');
+    if (nameInput) nameInput.value = '';
+  }
+
+  closeBtn?.addEventListener('click', closeModal);
+  cancelBtn?.addEventListener('click', closeModal);
+
+  colorInput?.addEventListener('input', () => {
+    if (hexDisplay) hexDisplay.textContent = colorInput.value;
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = nameInput.value.trim();
+    const color = colorInput.value;
+    if (name) {
+      store.addCategory(name, color);
+      closeModal();
+    }
+  });
+</script>

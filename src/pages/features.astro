@@ -1,0 +1,126 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { SITE_NAME } from '../lib/seo';
+import type { JsonLdObject } from '../lib/seo';
+
+const title = 'Task Manager Features — Free Todo List App for Daily Planning';
+const description =
+  'Explore Taskly features: priority task lists, due-date scheduling, subtasks and checklists, tags, categories, dark mode, and a built-in productivity tracker. Everything you need in a free todo list app.';
+
+const jsonLd: JsonLdObject[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: 'https://taskly.app/features',
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: 'https://taskly.app' },
+    about: {
+      '@type': 'SoftwareApplication',
+      name: SITE_NAME,
+      applicationCategory: 'ProductivityApplication',
+    },
+  },
+];
+---
+
+<ContentLayout
+  title={title}
+  description={description}
+  canonicalPath="/features"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="content-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">/</span><span>Features</span>
+    </nav>
+    <h1 class="content-title">Task Manager Features for Getting More Done</h1>
+    <p class="content-lead">
+      Taskly is a free task manager app that gives you everything you need to organize daily tasks: priorities, due
+      dates, subtasks, tags, categories, and productivity analytics — with a free account and zero setup required.
+    </p>
+  </div>
+
+  <div class="content-body">
+    <div class="card-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <h3>Priority task list</h3>
+        <p>Mark tasks urgent, high, medium, or low, then sort your todo list by priority so the most important work always floats to the top.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📅</span>
+        <h3>Task scheduling &amp; due dates</h3>
+        <p>Set a due date and time on any task, view what's due today, and plan the week ahead with Today and Upcoming views.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">✅</span>
+        <h3>Subtasks &amp; checklists</h3>
+        <p>Break large tasks into a checklist of subtasks and track progress on each step without cluttering your main to do list.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏷️</span>
+        <h3>Tags &amp; categories</h3>
+        <p>Group tasks into Work, Personal, Projects, and Design categories, and filter by any custom tag to stay organized.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Productivity tracker</h3>
+        <p>See your completion rate, daily streak, pending tasks, and overdue items in real-time analytics that show your momentum.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <h3>Instant search</h3>
+        <p>Search tasks, tags, and descriptions instantly with the global search bar and a keyboard shortcut (<kbd>/</kbd>).</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌗</span>
+        <h3>Light &amp; dark mode</h3>
+        <p>A clean, modern interface with a focus-friendly dark theme and a crisp light theme that matches your workflow.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔒</span>
+        <h3>Saved &amp; synced to your account</h3>
+        <p>Your task list is stored securely and synced to your free account, so it's backed up and waiting for you whenever you come back — on any device.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2>Why a simple to do list app beats complex software</h2>
+      <p>
+        Most productivity apps overload you with teams, boards, and notifications. Taskly is a
+        <strong>simple online to do list</strong> that focuses on one thing: helping you get tasks done. You can add a
+        task in seconds, set a priority, schedule it, and move on. Studies consistently show that writing tasks down and
+        checking them off is one of the most reliable ways to boost daily productivity — and that's exactly what a task
+        tracker like Taskly makes easy.
+      </p>
+
+      <h2>Built for busy people aged 22 to 40</h2>
+      <p>
+        Whether you're a designer, developer, student, or running your own projects, Taskly adapts to how you work. Use
+        it as a <strong>daily planner</strong> to organize tasks at the start of the day, a
+        <strong>weekly planner</strong> to schedule the week, or a <strong>project task manager</strong> to keep
+        multi-step work on track with subtasks and tags.
+      </p>
+
+      <h2>Everything in the free task management tool</h2>
+      <ul>
+        <li>Unlimited to do lists and tasks — free forever</li>
+        <li>Prioritize tasks with a one-click priority level</li>
+        <li>Schedule tasks with due dates and times</li>
+        <li>Add subtasks to turn big projects into checklists</li>
+        <li>Filter by category and tag to manage daily tasks</li>
+        <li>Track your productivity with built-in analytics</li>
+        <li>Export or import your data as a JSON backup</li>
+        <li>Keyboard shortcuts for fast task organization</li>
+      </ul>
+
+      <div class="cta-band">
+        <h2>Start organizing your tasks today</h2>
+        <p>Open the free online todo list app and create your first task in seconds.</p>
+        <a class="cta-button" href="/app">Open Taskly — it's free</a>
+      </div>
+    </div>
+  </div>
+</ContentLayout>

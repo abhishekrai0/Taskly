@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Sign Up — Taskly" description="Create a free Taskly account to save your tasks." canonicalPath="/signup">
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="auth-logo-link">
+        <div class="auth-logo">
+          <svg viewBox="0 0 76 65" xmlns="http://www.w3.org/2000/svg"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+        </div>
+        <span class="auth-logo-text">Taskly</span>
+      </a>
+
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">Free forever. Your tasks sync automatically.</p>
+
+      <form id="signup-form" class="auth-form">
+        <div class="auth-error" id="signup-error" style="display:none;"></div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="signup-name">Name</label>
+          <input class="auth-input" type="text" id="signup-name" placeholder="Your name" required autocomplete="name" />
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="signup-email">Email</label>
+          <input class="auth-input" type="email" id="signup-email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="signup-password">Password</label>
+          <input class="auth-input" type="password" id="signup-password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password" />
+        </div>
+
+        <button type="submit" class="auth-submit" id="signup-btn">Sign Up</button>
+      </form>
+
+      <p class="auth-footer-text">
+        Already have an account? <a href="/login" class="auth-link">Log in</a>
+      </p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { signUp, getCurrentUser } from '../lib/auth';
+
+  getCurrentUser().then(user => {
+    if (user) window.location.href = '/app';
+  });
+
+  const form = document.getElementById('signup-form') as HTMLFormElement;
+  const errorEl = document.getElementById('signup-error');
+  const btn = document.getElementById('signup-btn') as HTMLButtonElement;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = (document.getElementById('signup-name') as HTMLInputElement).value.trim();
+    const email = (document.getElementById('signup-email') as HTMLInputElement).value.trim();
+    const password = (document.getElementById('signup-password') as HTMLInputElement).value;
+
+    if (!name || !email || !password) {
+      if (errorEl) { errorEl.textContent = 'Please fill in all fields.'; errorEl.style.display = 'block'; }
+      return;
+    }
+
+    if (password.length < 6) {
+      if (errorEl) { errorEl.textContent = 'Password must be at least 6 characters.'; errorEl.style.display = 'block'; }
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Creating account...';
+
+    const result = await signUp(name, email, password);
+    if (result.success) {
+      window.location.href = '/app';
+    } else {
+      if (errorEl) { errorEl.textContent = result.error || 'Sign up failed.'; errorEl.style.display = 'block'; }
+      btn.disabled = false;
+      btn.textContent = 'Sign Up';
+    }
+  });
+</script>

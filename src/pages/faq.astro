@@ -1,0 +1,103 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { SITE_NAME, faqJsonLd } from '../lib/seo';
+
+const title = 'FAQ — Free Todo List & Task Manager App | Taskly';
+const description =
+  'Answers about the Taskly free todo list and task manager app: is it free, how does it work, where is data stored, and how to stay productive with an online to do list.';
+
+const faqs = [
+  {
+    question: 'Is Taskly really a free todo list app?',
+    answer:
+      'Yes. Taskly is completely free to use — unlimited tasks, subtasks, categories, and analytics with no paywall. There is no premium tier or trial.',
+  },
+  {
+    question: 'How does the task manager app work?',
+    answer:
+      'You create tasks, set due dates and times, tag a priority level, and organize them into categories and tags. Views like Today, Upcoming, and Completed filter your work automatically, and the analytics view tracks your completion rate and streak.',
+  },
+  {
+    question: 'Where is my to do list data stored?',
+    answer:
+      'Your tasks are stored securely in a database and tied to your free Taskly account. Because everything syncs to your account, your list is waiting for you whenever you come back — on any device. You can also export a JSON backup anytime.',
+  },
+  {
+    question: 'Do I need to create an account to use the online to do list?',
+    answer:
+      'A free account takes seconds to create and keeps your to do list saved and synced so you never lose your tasks. Sign in from any browser and your list is right where you left it.',
+  },
+  {
+    question: 'Can I use Taskly as a daily planner and weekly planner?',
+    answer:
+      'Absolutely. Use the Today view to plan your day and the Upcoming view to organize tasks across the week. Set due dates on important work so it shows up in the right place.',
+  },
+  {
+    question: 'How do I prioritize tasks in Taskly?',
+    answer:
+      'Each task has a priority level: urgent, high, medium, or low. You can sort the whole list by priority so the most important work appears at the top.',
+  },
+  {
+    question: 'Does the task tracker work on my phone?',
+    answer:
+      'Taskly is a responsive web app that works on desktop, tablet, and mobile browsers, with a bottom navigation bar and touch-friendly controls on small screens.',
+  },
+  {
+    question: 'Can I break large tasks into subtasks?',
+    answer:
+      'Yes. Add as many subtasks as you need to turn a big project into a checklist, and mark each step complete as you finish it.',
+  },
+];
+
+const jsonLd = [
+  faqJsonLd(faqs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: 'https://taskly.app/faq',
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: 'https://taskly.app' },
+  },
+];
+---
+
+<ContentLayout
+  title={title}
+  description={description}
+  canonicalPath="/faq"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="content-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">/</span><span>FAQ</span>
+    </nav>
+    <h1 class="content-title">Frequently Asked Questions</h1>
+    <p class="content-lead">
+      Everything you need to know about Taskly, the free online todo list and task manager app for staying organized
+      every day.
+    </p>
+  </div>
+
+  <div class="content-body">
+    <div class="faq-list">
+      {
+        faqs.map((f) => (
+          <div class="faq-item">
+            <h2>{f.question}</h2>
+            <p>{f.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="prose" style="margin-top: 40px;">
+      <div class="cta-band">
+        <h2>Still have questions?</h2>
+        <p>The best way to understand Taskly is to try it — the online to do list is free and ready to use.</p>
+        <a class="cta-button" href="/app">Start using Taskly</a>
+      </div>
+    </div>
+  </div>
+</ContentLayout>

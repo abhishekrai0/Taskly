@@ -1,0 +1,222 @@
+---
+---
+
+<div id="task-list-section">
+  <!-- Toolbar -->
+  <div class="list-toolbar">
+    <div class="toolbar-left">
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);cursor:pointer;">
+        <input type="checkbox" id="bulk-select-all" class="bulk-chk" />
+        <span id="bulk-label">Select All</span>
+      </label>
+      <div class="bulk-actions" id="bulk-actions">
+        <button class="bulk-btn bulk-btn-complete" id="bulk-complete-btn">✓ Complete</button>
+        <button class="bulk-btn bulk-btn-delete" id="bulk-delete-btn">✕ Delete</button>
+      </div>
+    </div>
+    <div class="toolbar-sort">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
+      </svg>
+      Sort:
+      <select id="sort-by-select" class="sort-select">
+        <option value="dueDate">Due Date</option>
+        <option value="priority">Priority</option>
+        <option value="title">A–Z</option>
+        <option value="createdAt">Newest</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- View Header -->
+  <div class="view-header">
+    <h2 class="view-title" id="view-title">Inbox</h2>
+    <span class="view-count" id="view-count">0 tasks</span>
+  </div>
+
+  <!-- Task List -->
+  <div id="tasks-list-container"></div>
+
+  <!-- Empty State -->
+  <div class="empty-state" id="empty-state">
+    <div class="empty-icon">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+    </div>
+    <div class="empty-title">All clear! 🎉</div>
+    <div class="empty-desc">No tasks here. Add one above or try a different view.</div>
+  </div>
+</div>
+
+<script>
+  import { store } from '../lib/store';
+  import type { Priority } from '../lib/types';
+
+  let selectedIds = new Set<string>();
+
+  function priorityBadge(p: Priority) {
+    if (p === 'urgent') return `<span class="badge badge-urgent">💥 Urgent</span>`;
+    if (p === 'high') return `<span class="badge badge-high">🚨 High</span>`;
+    if (p === 'medium') return `<span class="badge badge-medium">🔥 Medium</span>`;
+    if (p === 'low') return `<span class="badge badge-low">⚡ Low</span>`;
+    return '';
+  }
+
+  function dateBadge(dueDate?: string) {
+    if (!dueDate) return '';
+    const today = new Date().toISOString().split('T')[0];
+    if (dueDate < today) return `<span class="badge badge-date badge-date-overdue"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Overdue</span>`;
+    if (dueDate === today) return `<span class="badge badge-date badge-date-today"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Today</span>`;
+    return `<span class="badge badge-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> ${dueDate}</span>`;
+  }
+
+  function esc(str: string) {
+    return str.replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]||c));
+  }
+
+  function renderTasks() {
+    const f = store.getFilterState();
+    const tasks = store.getFilteredTasks();
+    const cats = store.getCategories();
+    const container = document.getElementById('tasks-list-container');
+    const emptyState = document.getElementById('empty-state');
+    const titleEl = document.getElementById('view-title');
+    const countEl = document.getElementById('view-count');
+
+    if (!container) return;
+
+    // View titles
+    const titles: Record<string, string> = {
+      inbox: 'Inbox', today: "Today's Schedule", upcoming: 'Upcoming', completed: 'Completed Archive', analytics: 'Analytics'
+    };
+    let title = titles[f.currentView] || f.currentView;
+    if (f.currentView === 'category' && f.categoryId) {
+      const cat = store.getCategory(f.categoryId);
+      title = cat ? `📁 ${cat.name}` : 'Category';
+    } else if (f.currentView === 'tag' && f.selectedTag) {
+      title = `#${f.selectedTag}`;
+    }
+    if (titleEl) titleEl.textContent = title;
+    if (countEl) countEl.textContent = `${tasks.length} task${tasks.length === 1 ? '' : 's'}`;
+
+    if (!tasks.length) {
+      container.innerHTML = '';
+      emptyState?.classList.add('visible');
+      return;
+    }
+    emptyState?.classList.remove('visible');
+
+    container.innerHTML = '';
+    tasks.forEach(task => {
+      const cat = cats.find(c => c.id === task.categoryId);
+      const stDone = task.subtasks.filter(s => s.completed).length;
+      const stTotal = task.subtasks.length;
+      const ratio = stTotal > 0 ? (stDone / stTotal) * 100 : 0;
+      const isSelected = selectedIds.has(task.id);
+
+      const card = document.createElement('div');
+      card.className = `task-card priority-${task.priority}${task.completed ? ' completed' : ''}`;
+      card.setAttribute('data-task-id', task.id);
+
+      card.innerHTML = `
+        <div class="task-top">
+          <div class="task-checkboxes">
+            <input type="checkbox" class="bulk-chk select-checkbox" data-id="${task.id}" ${isSelected ? 'checked' : ''} />
+            <button type="button" class="complete-btn${task.completed ? ' done' : ''}" data-id="${task.id}">
+              ${task.completed ? `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" style="width:10px;height:10px;color:white;"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
+            </button>
+          </div>
+
+          <div class="task-content">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="task-title${task.completed ? ' striked' : ''}">${esc(task.title)}</span>
+              ${priorityBadge(task.priority)}
+            </div>
+            ${task.description ? `<div class="task-desc">${esc(task.description)}</div>` : ''}
+            ${stTotal > 0 ? `
+              <div class="task-progress">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${ratio}%"></div>
+                </div>
+                <span class="progress-label">${stDone}/${stTotal}</span>
+              </div>
+            ` : ''}
+            <div class="task-meta">
+              ${cat ? `<span class="badge badge-cat"><span class="cat-dot-inline" style="background:${cat.color};"></span>${esc(cat.name)}</span>` : ''}
+              ${dateBadge(task.dueDate)}
+              ${task.tags.map(t => `<span class="badge badge-tag">#${esc(t)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="task-actions">
+            <button type="button" class="action-btn edit-btn" data-id="${task.id}" title="Edit">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            </button>
+            <button type="button" class="action-btn action-btn-delete delete-btn" data-id="${task.id}" title="Delete">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+
+      card.querySelector('.complete-btn')?.addEventListener('click', (e) => { e.stopPropagation(); store.toggleTask(task.id); });
+      card.querySelector('.delete-btn')?.addEventListener('click', (e) => { e.stopPropagation(); if (confirm(`Delete "${task.title}"?`)) store.deleteTask(task.id); });
+      card.querySelector('.edit-btn')?.addEventListener('click', (e) => { e.stopPropagation(); openModal(task.id); });
+      card.querySelector('.task-content')?.addEventListener('click', () => openModal(task.id));
+      card.querySelector('.select-checkbox')?.addEventListener('change', (e) => {
+        if ((e.target as HTMLInputElement).checked) selectedIds.add(task.id);
+        else selectedIds.delete(task.id);
+        updateBulkUI();
+      });
+
+      container.appendChild(card);
+    });
+
+    updateBulkUI();
+  }
+
+  function updateBulkUI() {
+    const group = document.getElementById('bulk-actions');
+    const allChk = document.getElementById('bulk-select-all') as HTMLInputElement;
+    const label = document.getElementById('bulk-label');
+    const tasks = store.getFilteredTasks();
+
+    if (selectedIds.size > 0) {
+      group?.classList.add('visible');
+      if (label) label.textContent = `Selected (${selectedIds.size})`;
+    } else {
+      group?.classList.remove('visible');
+      if (label) label.textContent = 'Select All';
+    }
+    if (allChk) allChk.checked = tasks.length > 0 && selectedIds.size === tasks.length;
+  }
+
+  function openModal(taskId: string) {
+    window.dispatchEvent(new CustomEvent('open-task-modal', { detail: { taskId } }));
+  }
+
+  store.subscribe(renderTasks);
+  renderTasks();
+
+  // Sort
+  document.getElementById('sort-by-select')?.addEventListener('change', (e) => {
+    store.setFilterState({ sortBy: (e.target as HTMLSelectElement).value as any });
+  });
+
+  // Select All
+  document.getElementById('bulk-select-all')?.addEventListener('change', (e) => {
+    selectedIds.clear();
+    if ((e.target as HTMLInputElement).checked) store.getFilteredTasks().forEach(t => selectedIds.add(t.id));
+    renderTasks();
+  });
+
+  // Bulk actions
+  document.getElementById('bulk-complete-btn')?.addEventListener('click', () => {
+    store.bulkToggleComplete(Array.from(selectedIds), true);
+    selectedIds.clear();
+  });
+  document.getElementById('bulk-delete-btn')?.addEventListener('click', () => {
+    if (confirm(`Delete ${selectedIds.size} tasks?`)) { store.bulkDelete(Array.from(selectedIds)); selectedIds.clear(); }
+  });
+</script>

@@ -1,0 +1,242 @@
+---
+---
+
+<div class="task-input-card" id="task-input-wrap">
+  <form id="create-task-form">
+    <div class="task-input-main">
+      <div class="add-circle">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+      </div>
+      <input
+        type="text"
+        id="task-title-input"
+        placeholder="Add a task… try '!urgent @today #work' or press 'N'"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="add-task-btn">
+        Add
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="width:12px;height:12px;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Attribute Bar -->
+    <div class="task-input-bar">
+      <select id="task-priority-select" class="task-attr-select">
+        <option value="none">⚪ Priority</option>
+        <option value="low">🩵 Low</option>
+        <option value="medium">💙 Medium</option>
+        <option value="high">🟠 High</option>
+        <option value="urgent">🔴 Urgent</option>
+      </select>
+
+      <select id="task-category-select" class="task-attr-select">
+        <!-- Filled dynamically -->
+      </select>
+
+      <div class="date-picker-wrap" id="date-picker-wrap">
+        <button type="button" id="date-picker-btn" class="date-picker-btn">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span id="date-picker-label">Due date</span>
+        </button>
+        <div class="date-picker-dropdown" id="date-picker-dropdown">
+          <button type="button" class="date-option" data-date="clear">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            No date
+          </button>
+          <button type="button" class="date-option" data-date="today">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Today
+          </button>
+          <button type="button" class="date-option" data-date="tomorrow">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Tomorrow
+          </button>
+          <button type="button" class="date-option" data-date="next-week">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Next week
+          </button>
+          <button type="button" class="date-option" data-date="next-month">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Next month
+          </button>
+          <div class="date-option-divider"></div>
+          <button type="button" class="date-option date-custom" id="pick-date-btn">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Pick a date...
+          </button>
+          <input type="date" id="task-date-input" class="date-input-hidden" />
+        </div>
+      </div>
+
+      <button type="button" id="toggle-expand-form" class="expand-btn">+ Notes & Tags</button>
+
+      <span style="margin-left:auto;font-size:10px;color:var(--text-secondary);font-family:monospace;">N to focus</span>
+    </div>
+
+    <!-- Expanded Section -->
+    <div id="expanded-form-section" style="display:none;margin-top:12px;">
+      <div class="expanded-inputs">
+        <textarea
+          id="task-description-input"
+          rows="2"
+          placeholder="Notes or detailed description…"
+        ></textarea>
+        <input
+          type="text"
+          id="task-tags-input"
+          placeholder="Tags: work, design, feature (comma separated)"
+        />
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  import { store } from '../lib/store';
+  import type { Priority } from '../lib/types';
+
+  const form = document.getElementById('create-task-form') as HTMLFormElement;
+  const titleInput = document.getElementById('task-title-input') as HTMLInputElement;
+  const prioritySelect = document.getElementById('task-priority-select') as HTMLSelectElement;
+  const categorySelect = document.getElementById('task-category-select') as HTMLSelectElement;
+  const dateInput = document.getElementById('task-date-input') as HTMLInputElement;
+  const dateLabel = document.getElementById('date-picker-label');
+  const dateDropdown = document.getElementById('date-picker-dropdown');
+  const datePickerBtn = document.getElementById('date-picker-btn');
+  const descInput = document.getElementById('task-description-input') as HTMLTextAreaElement;
+  const tagsInput = document.getElementById('task-tags-input') as HTMLInputElement;
+  const expandSection = document.getElementById('expanded-form-section');
+  const addBtn = form?.querySelector('.add-task-btn') as HTMLButtonElement;
+
+  let selectedDate = '';
+
+  function formatDateLabel(dateStr: string): string {
+    if (!dateStr) return 'Due date';
+    const d = new Date(dateStr + 'T00:00:00');
+    const today = new Date(); today.setHours(0,0,0,0);
+    const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
+    const diff = Math.round((d.getTime() - today.getTime()) / 86400000);
+    if (d.getTime() === today.getTime()) return 'Today';
+    if (d.getTime() === tomorrow.getTime()) return 'Tomorrow';
+    if (diff > 0 && diff <= 6) return d.toLocaleDateString('en-US', { weekday: 'long' });
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+
+  function setSelectedDate(dateStr: string) {
+    selectedDate = dateStr;
+    if (dateInput) dateInput.value = dateStr;
+    if (dateLabel) dateLabel.textContent = formatDateLabel(dateStr);
+    if (dateLabel) dateLabel.style.color = dateStr ? 'var(--accent)' : '';
+    dateDropdown?.classList.remove('open');
+  }
+
+  function getDateOffset(days: number): string {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().split('T')[0];
+  }
+
+  dateDropdown?.querySelectorAll('.date-option[data-date]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const val = btn.getAttribute('data-date');
+      if (val === 'clear') setSelectedDate('');
+      else if (val === 'today') setSelectedDate(getDateOffset(0));
+      else if (val === 'tomorrow') setSelectedDate(getDateOffset(1));
+      else if (val === 'next-week') setSelectedDate(getDateOffset(7));
+      else if (val === 'next-month') setSelectedDate(getDateOffset(30));
+    });
+  });
+
+  datePickerBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dateDropdown?.classList.toggle('open');
+  });
+
+  document.getElementById('pick-date-btn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dateDropdown?.classList.remove('open');
+    dateInput?.showPicker?.();
+  });
+
+  dateInput?.addEventListener('change', () => {
+    setSelectedDate(dateInput.value);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!dateDropdown?.contains(e.target as Node) && e.target !== datePickerBtn) {
+      dateDropdown?.classList.remove('open');
+    }
+  });
+
+  async function init() {
+    await store.init();
+    populateCategories();
+  }
+  init();
+
+  function populateCategories() {
+    if (!categorySelect) return;
+    const cats = store.getCategories();
+    categorySelect.innerHTML = cats.map(c => `<option value="${c.id}">📁 ${c.name}</option>`).join('');
+  }
+  store.subscribe(populateCategories);
+
+  document.getElementById('toggle-expand-form')?.addEventListener('click', () => {
+    if (expandSection) expandSection.style.display = expandSection.style.display === 'none' ? 'block' : 'none';
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'n' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      titleInput?.focus();
+    }
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let raw = titleInput.value.trim();
+    if (!raw) return;
+
+    let priority: Priority = (prioritySelect.value as Priority) || 'none';
+    let dueDate = selectedDate || undefined;
+
+    if (raw.includes('!urgent')) { priority = 'urgent'; raw = raw.replace('!urgent', ''); }
+    else if (raw.includes('!high')) { priority = 'high'; raw = raw.replace('!high', ''); }
+    else if (raw.includes('!medium')) { priority = 'medium'; raw = raw.replace('!medium', ''); }
+    else if (raw.includes('!low')) { priority = 'low'; raw = raw.replace('!low', ''); }
+    if (raw.includes('@today')) { dueDate = getDateOffset(0); raw = raw.replace('@today', ''); }
+
+    const tags = (tagsInput.value || '').split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+
+    if (addBtn) { addBtn.disabled = true; addBtn.textContent = 'Adding...'; }
+
+    try {
+      await store.addTask({
+        title: raw.trim(),
+        description: descInput.value.trim() || undefined,
+        priority,
+        categoryId: categorySelect.value || 'personal',
+        dueDate,
+        tags,
+      });
+      form.reset();
+      setSelectedDate('');
+      if (expandSection) expandSection.style.display = 'none';
+    } catch (err) {
+      console.error('Failed to add task:', err);
+      titleInput.style.outline = '2px solid #ef4444';
+      setTimeout(() => { titleInput.style.outline = ''; }, 2000);
+    } finally {
+      if (addBtn) { addBtn.disabled = false; addBtn.innerHTML = 'Add <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="width:12px;height:12px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>'; }
+    }
+  });
+</script>

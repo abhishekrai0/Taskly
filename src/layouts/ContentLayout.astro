@@ -1,0 +1,58 @@
+---
+import Layout from './Layout.astro';
+import { SITE_NAME } from '../lib/seo';
+import type { JsonLdObject } from '../lib/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: string;
+  jsonLd?: JsonLdObject[];
+}
+
+const { title, description, canonicalPath, noindex = false, ogType = 'article', jsonLd = [] } = Astro.props;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  noindex={noindex}
+  ogType={ogType}
+  jsonLd={jsonLd}
+>
+  <div class="content-page">
+    <header class="content-header">
+      <a class="content-brand" href="/" aria-label={`${SITE_NAME} home`}>
+        <div class="logo-icon">
+          <svg viewBox="0 0 76 65" xmlns="http://www.w3.org/2000/svg"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+        </div>
+        <span class="logo-text">{SITE_NAME}</span>
+      </a>
+      <nav class="content-header-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/features">Features</a>
+        <a href="/how-to-organize-tasks">How to Organize Tasks</a>
+        <a href="/faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main class="content-page">
+      <slot />
+    </main>
+
+    <footer class="content-footer">
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/features">Features</a>
+        <a href="/how-to-organize-tasks">How to Organize Tasks</a>
+        <a href="/how-to-prioritize-tasks">How to Prioritize Tasks</a>
+        <a href="/faq">FAQ</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <p style="margin-top: 12px;">&copy; {new Date().getFullYear()} {SITE_NAME} — free online todo list &amp; task manager app</p>
+    </footer>
+  </div>
+</Layout>

@@ -1,0 +1,75 @@
+---
+---
+
+<div class="user-menu-wrap" id="user-menu-wrap">
+  <!-- Logged out: show Log In / Sign Up buttons -->
+  <div id="auth-buttons" style="display:none;">
+    <a href="/login" class="auth-nav-btn auth-nav-login">Log In</a>
+    <a href="/signup" class="auth-nav-btn auth-nav-signup">Sign Up</a>
+  </div>
+
+  <!-- Logged in: show avatar with dropdown -->
+  <div id="auth-user" style="display:none;position:relative;">
+    <button class="user-avatar-btn" id="user-avatar-btn" title="Account">
+      <div class="user-avatar-circle" id="user-avatar-circle"></div>
+    </button>
+    <div class="user-dropdown" id="user-dropdown">
+      <div class="user-dropdown-header">
+        <div class="user-dropdown-name" id="dropdown-user-name"></div>
+        <div class="user-dropdown-email" id="dropdown-user-email"></div>
+      </div>
+      <div class="dropdown-divider"></div>
+      <button class="dropdown-item" id="user-account-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Account Settings
+      </button>
+      <div class="dropdown-divider"></div>
+      <button class="dropdown-item dropdown-item-danger" id="user-logout-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Log Out
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { getCurrentUser, logout, getInitials } from '../lib/auth';
+
+  async function sync() {
+    const user = await getCurrentUser();
+    const authBtns = document.getElementById('auth-buttons');
+    const authUser = document.getElementById('auth-user');
+    const avatarCircle = document.getElementById('user-avatar-circle');
+    const dropdownName = document.getElementById('dropdown-user-name');
+    const dropdownEmail = document.getElementById('dropdown-user-email');
+
+    if (user) {
+      if (authBtns) authBtns.style.display = 'none';
+      if (authUser) authUser.style.display = 'block';
+      if (avatarCircle) avatarCircle.textContent = getInitials(user.name);
+      if (dropdownName) dropdownName.textContent = user.name;
+      if (dropdownEmail) dropdownEmail.textContent = user.email;
+    } else {
+      if (authBtns) authBtns.style.display = 'flex';
+      if (authUser) authUser.style.display = 'none';
+    }
+  }
+
+  sync();
+  window.addEventListener('auth-change', () => sync());
+
+  // Dropdown toggle
+  const avatarBtn = document.getElementById('user-avatar-btn');
+  const dropdown = document.getElementById('user-dropdown');
+  avatarBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dropdown?.classList.toggle('visible');
+  });
+  document.addEventListener('click', () => dropdown?.classList.remove('visible'));
+
+  // Logout
+  document.getElementById('user-logout-btn')?.addEventListener('click', async () => {
+    await logout();
+    dropdown?.classList.remove('visible');
+  });
+</script>

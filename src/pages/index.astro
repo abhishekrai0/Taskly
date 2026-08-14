@@ -1,0 +1,672 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_NAME } from '../lib/seo';
+---
+
+<Layout title={`${SITE_NAME} — Productivity Dashboard`} description="Your full productivity dashboard with stats, charts, and insights." canonicalPath="/">
+  <div class="dash-page">
+    <!-- Top Nav Bar -->
+    <nav class="dash-nav">
+      <a href="/" class="dash-nav-brand">
+        <div class="dash-nav-logo">
+          <svg viewBox="0 0 76 65" xmlns="http://www.w3.org/2000/svg"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+        </div>
+        <span>Taskly</span>
+      </a>
+      <div class="dash-nav-links">
+        <a href="/" class="dash-nav-link active">Dashboard</a>
+        <a href="/app" class="dash-nav-link">App</a>
+        <a href="/features" class="dash-nav-link">Features</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="dash-hero">
+      <div class="dash-hero-glow dash-hero-glow-1"></div>
+      <div class="dash-hero-glow dash-hero-glow-2"></div>
+      <div class="dash-hero-glow dash-hero-glow-3"></div>
+      <div class="dash-hero-content">
+        <div class="dash-badge">Live Analytics</div>
+        <h1 class="dash-hero-title" id="dash-greeting">Your Productivity<br/>at a Glance</h1>
+        <p class="dash-hero-sub">Real-time stats, completion trends, and category breakdowns — all in one place.</p>
+        <div class="dash-hero-actions">
+          <a href="/app" class="dash-btn dash-btn-primary">Open Task Manager</a>
+          <a href="/signup" class="dash-btn dash-btn-secondary">Create Free Account</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Add Task -->
+    <section class="dash-section">
+      <div class="dash-quick-add">
+        <div class="dash-quick-add-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </div>
+        <input type="text" id="dash-quick-input" class="dash-quick-input" placeholder="Add a task quickly... (press Enter)" autocomplete="off" />
+        <select id="dash-quick-priority" class="dash-quick-select">
+          <option value="none">Priority</option>
+          <option value="urgent">Urgent</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button id="dash-quick-btn" class="dash-quick-submit">Add</button>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="dash-section" id="stats-section">
+      <div class="dash-stats-grid">
+        <a href="/app" class="dash-stat-card dash-stat-link" id="stat-total" data-view="inbox">
+          <div class="dash-stat-icon" style="background:var(--purple-dim);color:var(--purple-bright);">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          </div>
+          <div class="dash-stat-info">
+            <div class="dash-stat-label">Total Tasks</div>
+            <div class="dash-stat-value" data-target="0">0</div>
+          </div>
+          <svg class="dash-stat-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="/app" class="dash-stat-card dash-stat-link" id="stat-completed" data-view="completed">
+          <div class="dash-stat-icon" style="background:var(--green-dim);color:var(--green);">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="dash-stat-info">
+            <div class="dash-stat-label">Completed</div>
+            <div class="dash-stat-value" data-target="0">0</div>
+          </div>
+          <svg class="dash-stat-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="/app" class="dash-stat-card dash-stat-link" id="stat-pending" data-view="inbox">
+          <div class="dash-stat-icon" style="background:var(--blue-dim);color:var(--blue);">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="dash-stat-info">
+            <div class="dash-stat-label">Pending</div>
+            <div class="dash-stat-value" data-target="0">0</div>
+          </div>
+          <svg class="dash-stat-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="/app" class="dash-stat-card dash-stat-link" id="stat-overdue" data-view="upcoming">
+          <div class="dash-stat-icon" style="background:var(--red-dim);color:var(--red);">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <div class="dash-stat-info">
+            <div class="dash-stat-label">Overdue</div>
+            <div class="dash-stat-value" data-target="0">0</div>
+          </div>
+          <svg class="dash-stat-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="dash-section">
+      <div class="dash-charts-row">
+        <!-- Donut Chart: Completion -->
+        <div class="dash-chart-card">
+          <div class="dash-chart-header">
+            <h3>Completion Rate</h3>
+            <span class="dash-chart-badge" id="completion-pct">0%</span>
+          </div>
+          <div class="dash-donut-wrap">
+            <svg class="dash-donut" viewBox="0 0 160 160">
+              <circle class="donut-track" cx="80" cy="80" r="64" />
+              <circle class="donut-fill" cx="80" cy="80" r="64" id="donut-fill" />
+            </svg>
+            <div class="donut-center">
+              <div class="donut-center-value" id="donut-value">0</div>
+              <div class="donut-center-label">tasks done</div>
+            </div>
+          </div>
+          <div class="donut-legend">
+            <div class="donut-legend-item"><span class="legend-dot" style="background:var(--green);"></span>Completed</div>
+            <div class="donut-legend-item"><span class="legend-dot" style="background:var(--blue);"></span>Pending</div>
+          </div>
+        </div>
+
+        <!-- Priority Breakdown -->
+        <div class="dash-chart-card">
+          <div class="dash-chart-header">
+            <h3>Priority Breakdown</h3>
+          </div>
+          <div class="priority-bars" id="priority-bars">
+            <div class="priority-bar-row">
+              <span class="priority-label">Urgent</span>
+              <div class="priority-track"><div class="priority-fill" id="pbar-urgent" style="background:var(--red);width:0;"></div></div>
+              <span class="priority-count" id="pcount-urgent">0</span>
+            </div>
+            <div class="priority-bar-row">
+              <span class="priority-label">High</span>
+              <div class="priority-track"><div class="priority-fill" id="pbar-high" style="background:var(--amber);width:0;"></div></div>
+              <span class="priority-count" id="pcount-high">0</span>
+            </div>
+            <div class="priority-bar-row">
+              <span class="priority-label">Medium</span>
+              <div class="priority-track"><div class="priority-fill" id="pbar-medium" style="background:var(--blue);width:0;"></div></div>
+              <span class="priority-count" id="pcount-medium">0</span>
+            </div>
+            <div class="priority-bar-row">
+              <span class="priority-label">Low</span>
+              <div class="priority-track"><div class="priority-fill" id="pbar-low" style="background:var(--cyan);width:0;"></div></div>
+              <span class="priority-count" id="pcount-low">0</span>
+            </div>
+            <div class="priority-bar-row">
+              <span class="priority-label">None</span>
+              <div class="priority-track"><div class="priority-fill" id="pbar-none" style="background:var(--text-dim);width:0;"></div></div>
+              <span class="priority-count" id="pcount-none">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Streak Card -->
+        <div class="dash-chart-card dash-streak-card">
+          <div class="dash-chart-header">
+            <h3>Daily Streak</h3>
+            <span class="dash-chart-badge" id="streak-badge">0 days</span>
+          </div>
+          <div class="streak-display">
+            <div class="streak-flame" id="streak-flame">&#128293;</div>
+            <div class="streak-number" id="streak-count">0</div>
+            <div class="streak-label" id="streak-label">Complete tasks daily to build your streak!</div>
+          </div>
+          <div class="streak-day-labels">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <div class="streak-calendar" id="streak-calendar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category & Tags Row -->
+    <section class="dash-section">
+      <div class="dash-charts-row">
+        <!-- Category Bars -->
+        <div class="dash-chart-card dash-chart-wide">
+          <div class="dash-chart-header">
+            <h3>Tasks by Category</h3>
+          </div>
+          <div class="cat-bars" id="cat-bars">
+            <div class="cat-empty-msg" id="cat-empty-msg">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="width:28px;height:28px;color:var(--text-dim);margin-bottom:8px;"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              No categories yet
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Tags -->
+        <div class="dash-chart-card">
+          <div class="dash-chart-header">
+            <h3>Top Tags</h3>
+          </div>
+          <div class="tags-cloud" id="tags-cloud">
+            <div class="cat-empty-msg" id="tags-empty-msg">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="width:28px;height:28px;color:var(--text-dim);margin-bottom:8px;"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg>
+              No tags yet
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today's Tasks -->
+    <section class="dash-section">
+      <div class="dash-chart-card dash-full-width">
+        <div class="dash-chart-header">
+          <h3>Today's Tasks</h3>
+          <a href="/app" class="dash-chart-badge dash-chart-badge-link">View all in App</a>
+        </div>
+        <div class="today-list" id="today-list">
+          <div class="dash-empty-state" id="today-empty">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="width:32px;height:32px;color:var(--text-dim);margin-bottom:8px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span>No tasks due today. Enjoy your day!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="dash-section">
+      <div class="dash-chart-card dash-full-width">
+        <div class="dash-chart-header">
+          <h3>Recent Activity</h3>
+          <a href="/app" class="dash-chart-badge dash-chart-badge-link">Open App</a>
+        </div>
+        <div class="activity-list" id="activity-list">
+          <div class="dash-empty-state">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="width:32px;height:32px;color:var(--text-dim);margin-bottom:8px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>No activity yet. Create your first task!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dash-footer">
+      <span>Taskly — free online todo list & task manager</span>
+      <div class="dash-footer-links">
+        <a href="/app">App</a>
+        <a href="/features">Features</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/faq">FAQ</a>
+      </div>
+    </footer>
+  </div>
+</Layout>
+
+<script>
+  const TASKS_KEY = 'taskly_todo_tasks_v2';
+  const CATEGORIES_KEY = 'taskly_todo_categories_v2';
+
+  interface Task {
+    id: string; title: string; description?: string; completed: boolean;
+    priority: string; categoryId: string; dueDate?: string; dueTime?: string;
+    tags: string[]; subtasks: any[]; createdAt: string; updatedAt: string; completedAt?: string;
+  }
+  interface Category { id: string; name: string; color: string; icon?: string; }
+
+  let loggedIn = false;
+  let apiTasks: Task[] = [];
+  let apiCategories: Category[] = [];
+
+  function loadLocalTasks(): Task[] {
+    try { return JSON.parse(localStorage.getItem(TASKS_KEY) || '[]'); } catch { return []; }
+  }
+  function loadLocalCategories(): Category[] {
+    try { return JSON.parse(localStorage.getItem(CATEGORIES_KEY) || '[]'); } catch { return []; }
+  }
+  function saveLocalTasks(tasks: Task[]) {
+    localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+  }
+
+  async function loadTasks(): Promise<Task[]> {
+    if (loggedIn) return apiTasks;
+    return loadLocalTasks();
+  }
+  async function loadCategories(): Promise<Category[]> {
+    if (loggedIn) return apiCategories;
+    return loadLocalCategories();
+  }
+
+  async function checkAuth() {
+    try {
+      const res = await fetch('/api/auth/me');
+      const data = await res.json();
+      loggedIn = !!data.user;
+      if (loggedIn) {
+        const [tasksRes, catsRes] = await Promise.all([
+          fetch('/api/tasks'),
+          fetch('/api/categories'),
+        ]);
+        const tasksData = await tasksRes.json();
+        const catsData = await catsRes.json();
+        apiTasks = tasksData.tasks || [];
+        apiCategories = catsData.categories || [];
+      }
+    } catch {
+      loggedIn = false;
+    }
+  }
+
+  async function apiAddTask(title: string, priority: string) {
+    const res = await fetch('/api/tasks', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, priority, categoryId: 'inbox' }),
+    });
+    const data = await res.json();
+    if (data.task) apiTasks.unshift(data.task);
+  }
+
+  async function apiToggleComplete(taskId: string) {
+    const task = apiTasks.find(t => t.id === taskId);
+    if (!task) return;
+    const res = await fetch(`/api/tasks/${taskId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ completed: true }),
+    });
+    const data = await res.json();
+    if (data.task) {
+      const idx = apiTasks.findIndex(t => t.id === taskId);
+      if (idx >= 0) apiTasks[idx] = data.task;
+    }
+  }
+
+  function animateNumber(el: HTMLElement, target: number, duration = 800) {
+    const start = parseInt(el.textContent || '0') || 0;
+    if (start === target) return;
+    const startTime = performance.now();
+    function update(now: number) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = String(Math.round(start + (target - start) * eased));
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  function getGreeting(): string {
+    const h = new Date().getHours();
+    if (h < 12) return 'Good morning';
+    if (h < 17) return 'Good afternoon';
+    return 'Good evening';
+  }
+
+  async function render() {
+    const tasks = await loadTasks();
+    const categories = await loadCategories();
+    const now = new Date();
+    const today = now.toISOString().split('T')[0];
+
+    const total = tasks.length;
+    const completed = tasks.filter(t => t.completed).length;
+    const pending = total - completed;
+    const overdue = tasks.filter(t => !t.completed && t.dueDate && t.dueDate < today).length;
+    const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+    // Greeting
+    const greetingEl = document.getElementById('dash-greeting');
+    if (greetingEl && total > 0) {
+      const pendingToday = tasks.filter(t => !t.completed && t.dueDate === today).length;
+      greetingEl.innerHTML = `${getGreeting()}<br/>You have ${pendingToday} task${pendingToday !== 1 ? 's' : ''} today.`;
+    } else if (greetingEl) {
+      greetingEl.innerHTML = `${getGreeting()}<br/>Let's get started.`;
+    }
+
+    // Streak
+    const completedDates = [...new Set(tasks.filter(t => t.completed && t.completedAt).map(t => t.completedAt!.split('T')[0]))].sort();
+    let streak = 0;
+    const d = new Date();
+    while (true) {
+      if (completedDates.includes(d.toISOString().split('T')[0])) { streak++; d.setDate(d.getDate() - 1); } else break;
+    }
+
+    // Animate stat numbers
+    const totalEl = document.querySelector('#stat-total .dash-stat-value');
+    const completedEl = document.querySelector('#stat-completed .dash-stat-value');
+    const pendingEl = document.querySelector('#stat-pending .dash-stat-value');
+    const overdueEl = document.querySelector('#stat-overdue .dash-stat-value');
+    if (totalEl) animateNumber(totalEl as HTMLElement, total);
+    if (completedEl) animateNumber(completedEl as HTMLElement, completed);
+    if (pendingEl) animateNumber(pendingEl as HTMLElement, pending);
+    if (overdueEl) animateNumber(overdueEl as HTMLElement, overdue);
+
+    // Donut chart
+    const circumference = 2 * Math.PI * 64;
+    const donutFill = document.getElementById('donut-fill');
+    if (donutFill) {
+      donutFill.style.strokeDasharray = `${circumference}`;
+      donutFill.style.strokeDashoffset = `${circumference}`;
+      setTimeout(() => {
+        donutFill.style.strokeDashoffset = `${circumference - (completionRate / 100) * circumference}`;
+      }, 300);
+    }
+    const donutVal = document.getElementById('donut-value');
+    if (donutVal) animateNumber(donutVal, completed, 1000);
+    const pctEl = document.getElementById('completion-pct');
+    if (pctEl) pctEl.textContent = `${completionRate}%`;
+
+    // Priority bars
+    const priorities: Record<string, number> = { urgent: 0, high: 0, medium: 0, low: 0, none: 0 };
+    tasks.forEach(t => { priorities[t.priority] = (priorities[t.priority] || 0) + 1; });
+    const maxPri = Math.max(...Object.values(priorities), 1);
+    (['urgent', 'high', 'medium', 'low', 'none'] as const).forEach(p => {
+      const pct = (priorities[p] / maxPri) * 100;
+      const bar = document.getElementById(`pbar-${p}`);
+      const count = document.getElementById(`pcount-${p}`);
+      if (bar) setTimeout(() => { bar.style.width = `${pct}%`; }, 400);
+      if (count) count.textContent = String(priorities[p]);
+    });
+
+    // Streak
+    const streakCountEl = document.getElementById('streak-count');
+    const streakBadgeEl = document.getElementById('streak-badge');
+    const streakLabelEl = document.getElementById('streak-label');
+    const streakFlame = document.getElementById('streak-flame');
+    if (streakCountEl) streakCountEl.textContent = String(streak);
+    if (streakBadgeEl) streakBadgeEl.textContent = `${streak} day${streak !== 1 ? 's' : ''}`;
+    if (streakLabelEl) {
+      streakLabelEl.textContent = streak > 0
+        ? `Amazing! Keep it up!`
+        : 'Complete tasks daily to build your streak!';
+    }
+    if (streakFlame) {
+      streakFlame.style.animation = streak > 0 ? 'pulse 2s ease infinite' : 'none';
+      streakFlame.style.opacity = streak > 0 ? '1' : '0.3';
+    }
+
+    // Streak calendar (last 4 weeks = 28 days)
+    const cal = document.getElementById('streak-calendar');
+    if (cal) {
+      cal.innerHTML = '';
+      const todayDate = new Date();
+      // Start from 27 days ago
+      for (let i = 27; i >= 0; i--) {
+        const dd = new Date(todayDate);
+        dd.setDate(dd.getDate() - i);
+        const iso = dd.toISOString().split('T')[0];
+        const completedOnDay = completedDates.includes(iso);
+        const isToday = i === 0;
+        const dayNum = dd.getDate();
+        const dayEl = document.createElement('div');
+        dayEl.className = 'streak-day';
+        if (completedOnDay) dayEl.classList.add('streak-day-active');
+        if (isToday) dayEl.classList.add('streak-day-today');
+        dayEl.title = `${dd.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}${completedOnDay ? ' - Task completed!' : ''}`;
+        dayEl.innerHTML = `<span class="streak-day-num">${dayNum}</span>`;
+        cal.appendChild(dayEl);
+      }
+    }
+
+    // Today's tasks
+    const todayList = document.getElementById('today-list');
+    const todayEmpty = document.getElementById('today-empty');
+    const todayTasks = tasks.filter(t => !t.completed && t.dueDate === today).sort((a, b) => {
+      if (a.dueTime && b.dueTime) return a.dueTime.localeCompare(b.dueTime);
+      if (a.dueTime) return -1;
+      if (b.dueTime) return 1;
+      const priOrd: Record<string, number> = { urgent: 0, high: 1, medium: 2, low: 3, none: 4 };
+      return (priOrd[a.priority] ?? 4) - (priOrd[b.priority] ?? 4);
+    });
+    if (todayList) {
+      if (todayTasks.length > 0) {
+        if (todayEmpty) todayEmpty.style.display = 'none';
+        // Remove old task items but keep empty state
+        todayList.querySelectorAll('.today-task-item').forEach(el => el.remove());
+        todayTasks.forEach(t => {
+          const cat = categories.find(c => c.id === t.categoryId);
+          const row = document.createElement('a');
+          row.href = '/app';
+          row.className = 'today-task-item';
+          row.innerHTML = `
+            <button class="today-check" data-task-id="${t.id}" title="Mark complete">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+            </button>
+            <div class="today-task-info">
+              <div class="today-task-title">${t.title}</div>
+              <div class="today-task-meta">
+                ${t.dueTime ? `<span class="today-task-time">${t.dueTime}</span>` : ''}
+                ${cat ? `<span class="today-task-cat" style="color:${cat.color};">${cat.name}</span>` : ''}
+              </div>
+            </div>
+            <span class="today-task-pri priority-badge-${t.priority}">${t.priority}</span>
+          `;
+          todayList.appendChild(row);
+        });
+        // Bind check buttons
+        todayList.querySelectorAll('.today-check').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const taskId = btn.getAttribute('data-task-id')!;
+            if (loggedIn) {
+              await apiToggleComplete(taskId);
+              await refreshApiData();
+            } else {
+              const allTasks = loadLocalTasks();
+              const task = allTasks.find(t => t.id === taskId);
+              if (task) {
+                task.completed = true;
+                task.completedAt = new Date().toISOString();
+                task.updatedAt = new Date().toISOString();
+                saveLocalTasks(allTasks);
+              }
+            }
+            render();
+          });
+        });
+      } else {
+        if (todayEmpty) todayEmpty.style.display = 'flex';
+        todayList.querySelectorAll('.today-task-item').forEach(el => el.remove());
+      }
+    }
+
+    // Category bars
+    const catBars = document.getElementById('cat-bars');
+    const catEmpty = document.getElementById('cat-empty-msg');
+    if (catBars && categories.length > 0) {
+      if (catEmpty) catEmpty.style.display = 'none';
+      const catCounts: Record<string, number> = {};
+      tasks.forEach(t => { catCounts[t.categoryId] = (catCounts[t.categoryId] || 0) + 1; });
+      const maxCat = Math.max(...Object.values(catCounts), 1);
+      catBars.innerHTML = '';
+      categories.forEach(cat => {
+        const count = catCounts[cat.id] || 0;
+        const pct = (count / maxCat) * 100;
+        const row = document.createElement('a');
+        row.href = '/app';
+        row.className = 'cat-bar-row';
+        row.innerHTML = `
+          <div class="cat-bar-left">
+            <span class="cat-bar-dot" style="background:${cat.color};"></span>
+            <span class="cat-bar-name">${cat.name}</span>
+          </div>
+          <div class="cat-bar-track"><div class="cat-bar-fill" style="background:${cat.color};width:0%;"></div></div>
+          <span class="cat-bar-count">${count}</span>
+        `;
+        catBars.appendChild(row);
+        setTimeout(() => {
+          row.querySelector<HTMLElement>('.cat-bar-fill')!.style.width = `${pct}%`;
+        }, 500);
+      });
+    }
+
+    // Tags
+    const tagCounts: Record<string, number> = {};
+    tasks.forEach(t => t.tags.forEach(tag => { tagCounts[tag] = (tagCounts[tag] || 0) + 1; }));
+    const tagsCloud = document.getElementById('tags-cloud');
+    const tagsEmpty = document.getElementById('tags-empty-msg');
+    const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    if (tagsCloud && sortedTags.length > 0) {
+      if (tagsEmpty) tagsEmpty.style.display = 'none';
+      tagsCloud.innerHTML = '';
+      sortedTags.forEach(([tag, count]) => {
+        const el = document.createElement('a');
+        el.href = '/app';
+        el.className = 'dash-tag-pill';
+        el.textContent = `#${tag} (${count})`;
+        tagsCloud.appendChild(el);
+      });
+    }
+
+    // Recent activity
+    const activityList = document.getElementById('activity-list');
+    const recentTasks = [...tasks].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 5);
+    if (activityList && recentTasks.length > 0) {
+      activityList.innerHTML = '';
+      recentTasks.forEach(t => {
+        const cat = categories.find(c => c.id === t.categoryId);
+        const elapsed = formatElapsed(new Date(t.updatedAt));
+        const row = document.createElement('a');
+        row.href = '/app';
+        row.className = 'activity-row';
+        row.innerHTML = `
+          <div class="activity-status ${t.completed ? 'activity-done' : 'activity-pending'}">
+            ${t.completed
+              ? '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+              : '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>'}
+          </div>
+          <div class="activity-info">
+            <div class="activity-title">${t.title}</div>
+            <div class="activity-meta">
+              ${cat ? `<span class="activity-cat" style="color:${cat.color};">${cat.name}</span>` : ''}
+              <span class="activity-time">${elapsed}</span>
+            </div>
+          </div>
+          <div class="activity-priority priority-badge-${t.priority}">${t.priority}</div>
+        `;
+        activityList.appendChild(row);
+      });
+    }
+  }
+
+  function formatElapsed(date: Date): string {
+    const diff = Date.now() - date.getTime();
+    const mins = Math.floor(diff / 60000);
+    if (mins < 1) return 'Just now';
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    const days = Math.floor(hrs / 24);
+    return `${days}d ago`;
+  }
+
+  // Quick add task
+  const quickInput = document.getElementById('dash-quick-input') as HTMLInputElement;
+  const quickPriority = document.getElementById('dash-quick-priority') as HTMLSelectElement;
+  const quickBtn = document.getElementById('dash-quick-btn');
+
+  async function addQuickTask() {
+    const title = quickInput?.value.trim();
+    if (!title) return;
+    if (loggedIn) {
+      await apiAddTask(title, (quickPriority?.value as string) || 'none');
+      await refreshApiData();
+    } else {
+      const tasks = loadLocalTasks();
+      const newTask: Task = {
+        id: `task-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        title,
+        completed: false,
+        priority: (quickPriority?.value as string) || 'none',
+        categoryId: 'inbox',
+        tags: [],
+        subtasks: [],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      tasks.unshift(newTask);
+      saveLocalTasks(tasks);
+    }
+    quickInput.value = '';
+    if (quickPriority) quickPriority.value = 'none';
+    render();
+  }
+
+  async function refreshApiData() {
+    if (!loggedIn) return;
+    try {
+      const [tasksRes, catsRes] = await Promise.all([
+        fetch('/api/tasks'),
+        fetch('/api/categories'),
+      ]);
+      const tasksData = await tasksRes.json();
+      const catsData = await catsRes.json();
+      apiTasks = tasksData.tasks || [];
+      apiCategories = catsData.categories || [];
+    } catch { /* ignore */ }
+  }
+
+  quickInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addQuickTask();
+  });
+  quickBtn?.addEventListener('click', addQuickTask);
+
+  // Auto-refresh on storage changes (other tabs)
+  window.addEventListener('storage', () => { if (!loggedIn) render(); });
+
+  // Initial load
+  checkAuth().then(() => render());
+</script>

@@ -1,0 +1,94 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { SITE_NAME, articleJsonLd } from '../lib/seo';
+
+const title = 'How to Prioritize Tasks: Urgent vs Important Todo List';
+const description =
+  'Learn how to prioritize tasks using a priority task list. Simple frameworks to sort urgent vs important work, manage your time, and stay focused all day.';
+
+const jsonLd = [
+  articleJsonLd({
+    headline: title,
+    description,
+    path: '/how-to-prioritize-tasks',
+  }),
+];
+---
+
+<ContentLayout
+  title={title}
+  description={description}
+  canonicalPath="/how-to-prioritize-tasks"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="content-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">/</span><span>How to Prioritize Tasks</span>
+    </nav>
+    <h1 class="content-title">How to Prioritize Tasks</h1>
+    <p class="content-lead">
+      You don't need more time — you need better priorities. Use a priority task list to separate urgent vs important
+      work and spend your best hours on what actually matters.
+    </p>
+  </div>
+
+  <div class="content-body">
+    <div class="prose">
+      <h2>Urgent vs important: the framework that actually works</h2>
+      <p>
+        The most durable way to prioritize tasks comes from Eisenhower's matrix. Sort every item on your to do list into
+        four buckets:
+      </p>
+      <ul>
+        <li><strong>Urgent &amp; important</strong> — do these now.</li>
+        <li><strong>Important but not urgent</strong> — schedule these; they drive real progress.</li>
+        <li><strong>Urgent but not important</strong> — delegate or time-box them.</li>
+        <li><strong>Neither</strong> — drop them.</li>
+      </ul>
+
+      <h2>Use a priority scale, not just a list</h2>
+      <p>
+        A plain to do list treats every task as equal, which is why so many people feel busy but unproductive. Instead,
+        tag each task with a priority: <strong>urgent</strong>, <strong>high</strong>, <strong>medium</strong>, or
+        <strong>low</strong>. A task manager app like Taskly lets you sort your whole list by priority, so the work that
+        matters is always at the top.
+      </p>
+
+      <h2>Pick three wins for the day</h2>
+      <p>
+        Research on daily planning shows that limiting yourself to a few meaningful outcomes beats a sprawling checklist.
+        In your daily planner, highlight no more than three high-priority tasks as your "must-finish" list. Everything
+        else is a bonus.
+      </p>
+
+      <h2>Schedule priorities, not just deadlines</h2>
+      <p>
+        Time management falls apart when important tasks have no due date. Give important-but-not-urgent work a scheduled
+        due date so it stops drifting. Then check your Today view each morning and work top to bottom — this is the
+        discipline that turns a priority task list into finished work.
+      </p>
+
+      <h2>Re-prioritize every afternoon</h2>
+      <p>
+        Priorities shift. Mid-afternoon, spend one minute re-sorting tomorrow's tasks: what got done, what moved, what
+        became urgent? Keeping a fresh priority task list prevents yesterday's plan from controlling today's work.
+      </p>
+
+      <h2>Try this 5-step prioritization routine</h2>
+      <ol>
+        <li>List every task in your to do list app.</li>
+        <li>Sort them: urgent vs important.</li>
+        <li>Tag priorities — urgent, high, medium, or low.</li>
+        <li>Set due dates on the important-but-not-urgent work.</li>
+        <li>Work from Today, top priority first, and re-prioritize tomorrow.</li>
+      </ol>
+
+      <div class="cta-band">
+        <h2>Build your priority task list</h2>
+        <p>Sort by priority, set due dates, and check off the work that matters — free.</p>
+        <a class="cta-button" href="/app">Open the task manager</a>
+      </div>
+    </div>
+  </div>
+</ContentLayout>

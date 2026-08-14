@@ -1,0 +1,181 @@
+---
+---
+
+<div class="modal-overlay" id="task-detail-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span>Task Details</span>
+        <span class="modal-tag" id="modal-id-badge"></span>
+      </div>
+      <button class="modal-close" id="close-task-modal">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <form id="edit-task-form" class="form-section">
+      <div class="form-group">
+        <label class="form-label">Title</label>
+        <input type="text" id="modal-title" class="form-input" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea id="modal-desc" class="form-input form-textarea" placeholder="Add notes or details…"></textarea>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select id="modal-priority" class="form-input">
+            <option value="none">None</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="modal-category" class="form-input"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Due Date</label>
+          <input type="date" id="modal-date" class="form-input" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Subtasks / Checklist</label>
+        <div class="subtask-list" id="modal-subtasks"></div>
+        <div class="subtask-add-row">
+          <input type="text" id="new-subtask-input" class="form-input subtask-add-input" placeholder="Add subtask item…" />
+          <button type="button" id="add-subtask-btn" class="subtask-add-btn">+ Add</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tags (comma-separated)</label>
+        <input type="text" id="modal-tags" class="form-input" placeholder="work, design, v2" />
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-meta" id="modal-created-at"></span>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancel-task-modal">Cancel</button>
+          <button type="submit" class="btn-save">Save Changes</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  import { store } from '../lib/store';
+  import type { Priority } from '../lib/types';
+
+  const overlay = document.getElementById('task-detail-modal');
+  let activeId: string | null = null;
+
+  function close() { overlay?.classList.remove('visible'); activeId = null; }
+  document.getElementById('close-task-modal')?.addEventListener('click', close);
+  document.getElementById('cancel-task-modal')?.addEventListener('click', close);
+  overlay?.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay?.classList.contains('visible')) close(); });
+
+  window.addEventListener('open-task-modal', (e: Event) => {
+    const { taskId } = (e as CustomEvent).detail;
+    loadTask(taskId);
+  });
+
+  function loadTask(id: string) {
+    const task = store.getTask(id);
+    if (!task) return;
+    activeId = id;
+    overlay?.classList.add('visible');
+
+    const badge = document.getElementById('modal-id-badge');
+    if (badge) badge.textContent = `#${id}`;
+
+    const titleEl = document.getElementById('modal-title') as HTMLInputElement;
+    const descEl = document.getElementById('modal-desc') as HTMLTextAreaElement;
+    const priorityEl = document.getElementById('modal-priority') as HTMLSelectElement;
+    const catEl = document.getElementById('modal-category') as HTMLSelectElement;
+    const dateEl = document.getElementById('modal-date') as HTMLInputElement;
+    const tagsEl = document.getElementById('modal-tags') as HTMLInputElement;
+    const createdEl = document.getElementById('modal-created-at');
+
+    if (titleEl) titleEl.value = task.title;
+    if (descEl) descEl.value = task.description || '';
+    if (priorityEl) priorityEl.value = task.priority;
+    if (dateEl) dateEl.value = task.dueDate || '';
+    if (tagsEl) tagsEl.value = task.tags.join(', ');
+    if (createdEl) {
+      const d = new Date(task.createdAt);
+      createdEl.textContent = `Created ${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    }
+
+    if (catEl) {
+      const cats = store.getCategories();
+      catEl.innerHTML = cats.map(c => `<option value="${c.id}"${c.id === task.categoryId ? ' selected' : ''}>${c.name}</option>`).join('');
+    }
+
+    renderSubtasks(id);
+  }
+
+  function renderSubtasks(taskId: string) {
+    const task = store.getTask(taskId);
+    const container = document.getElementById('modal-subtasks');
+    if (!container || !task) return;
+    container.innerHTML = '';
+
+    if (!task.subtasks.length) {
+      container.innerHTML = '<span style="font-size:11px;color:var(--text-secondary);font-style:italic;">No subtasks yet</span>';
+      return;
+    }
+
+    task.subtasks.forEach(st => {
+      const row = document.createElement('div');
+      row.className = 'subtask-row';
+      row.innerHTML = `
+        <input type="checkbox" id="st-${st.id}" ${st.completed ? 'checked' : ''} style="accent-color:var(--green);cursor:pointer;" />
+        <label for="st-${st.id}" style="flex:1;font-size:12px;color:var(--text);cursor:pointer;${st.completed ? 'text-decoration:line-through;opacity:0.6;' : ''}">${st.title}</label>
+        <button type="button" class="subtask-del" data-sid="${st.id}">✕</button>
+      `;
+      row.querySelector(`#st-${st.id}`)?.addEventListener('change', () => {
+        store.toggleSubtask(taskId, st.id);
+        renderSubtasks(taskId);
+      });
+      row.querySelector('.subtask-del')?.addEventListener('click', () => {
+        store.deleteSubtask(taskId, st.id);
+        renderSubtasks(taskId);
+      });
+      container.appendChild(row);
+    });
+  }
+
+  document.getElementById('add-subtask-btn')?.addEventListener('click', () => {
+    const input = document.getElementById('new-subtask-input') as HTMLInputElement;
+    const val = input?.value.trim();
+    if (val && activeId) {
+      store.addSubtask(activeId, val);
+      input.value = '';
+      renderSubtasks(activeId);
+    }
+  });
+
+  document.getElementById('edit-task-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!activeId) return;
+    const tags = (document.getElementById('modal-tags') as HTMLInputElement).value.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+    store.updateTask(activeId, {
+      title: (document.getElementById('modal-title') as HTMLInputElement).value.trim(),
+      description: (document.getElementById('modal-desc') as HTMLTextAreaElement).value.trim() || undefined,
+      priority: (document.getElementById('modal-priority') as HTMLSelectElement).value as Priority,
+      categoryId: (document.getElementById('modal-category') as HTMLSelectElement).value,
+      dueDate: (document.getElementById('modal-date') as HTMLInputElement).value || undefined,
+      tags
+    });
+    close();
+  });
+</script>

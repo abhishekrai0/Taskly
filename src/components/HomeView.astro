@@ -1,0 +1,240 @@
+---
+---
+
+<div id="home-section" class="home-container">
+
+  <!-- Welcome Hero -->
+  <div class="home-hero">
+    <div class="hero-greeting-wrap">
+      <div class="hero-greeting" id="home-greeting">Welcome</div>
+      <div class="hero-title">Your Task Dashboard</div>
+      <div class="hero-sub">A quick overview of everything happening across your tasks.</div>
+    </div>
+    <div class="hero-streak">
+      <span class="hero-streak-icon">🔥</span>
+      <div>
+        <div class="hero-streak-value" id="home-streak">0</div>
+        <div class="hero-streak-label">Day Streak</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="home-stats-grid">
+    <div class="home-stat-card stat-completion">
+      <div class="home-stat-label">Completion Rate</div>
+      <div class="home-stat-value" id="home-rate">0%</div>
+      <div class="home-stat-bar-track">
+        <div class="home-stat-bar-fill" id="home-rate-bar" style="width:0%"></div>
+      </div>
+    </div>
+    <button class="home-stat-card stat-pending" data-nav="inbox">
+      <div class="home-stat-label">Pending</div>
+      <div class="home-stat-value" id="home-pending">0</div>
+      <div class="home-stat-note">tasks to do →</div>
+    </button>
+    <button class="home-stat-card stat-today" data-nav="today">
+      <div class="home-stat-label">Due Today</div>
+      <div class="home-stat-value" id="home-today">0</div>
+      <div class="home-stat-note">view today →</div>
+    </button>
+    <button class="home-stat-card stat-overdue" data-nav="upcoming">
+      <div class="home-stat-label">Overdue</div>
+      <div class="home-stat-value" id="home-overdue">0</div>
+      <div class="home-stat-note">needs attention →</div>
+    </button>
+  </div>
+
+  <!-- Quick Navigation Shortcuts -->
+  <div class="home-shortcuts">
+    <div class="home-section-title">Quick View</div>
+    <div class="home-shortcut-grid">
+      <button class="home-shortcut-card" data-nav="inbox">
+        <span class="shortcut-icon" style="background:var(--purple-dim);color:var(--purple-bright);">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
+        </span>
+        <span class="shortcut-name">Inbox</span>
+        <span class="home-shortcut-count" id="shortcut-inbox">0</span>
+      </button>
+      <button class="home-shortcut-card" data-nav="today">
+        <span class="shortcut-icon" style="background:var(--green-dim);color:var(--green);">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </span>
+        <span class="shortcut-name">Today</span>
+        <span class="home-shortcut-count" id="shortcut-today">0</span>
+      </button>
+      <button class="home-shortcut-card" data-nav="upcoming">
+        <span class="shortcut-icon" style="background:var(--blue-dim);color:var(--blue);">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </span>
+        <span class="shortcut-name">Upcoming</span>
+        <span class="home-shortcut-count" id="shortcut-upcoming">0</span>
+      </button>
+      <button class="home-shortcut-card" data-nav="completed">
+        <span class="shortcut-icon" style="background:var(--pink-dim);color:var(--pink);">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </span>
+        <span class="shortcut-name">Completed</span>
+        <span class="home-shortcut-count" id="shortcut-completed">0</span>
+      </button>
+      <button class="home-shortcut-card" data-nav="analytics">
+        <span class="shortcut-icon" style="background:var(--amber-dim);color:var(--amber);">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </span>
+        <span class="shortcut-name">Analytics</span>
+        <span class="home-shortcut-count" id="shortcut-analytics">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Due Today -->
+  <div class="home-section-group">
+    <div class="home-section-title-row">
+      <span class="home-section-title">Due Today</span>
+      <button class="home-see-all" data-nav="today">See all →</button>
+    </div>
+    <div class="home-task-preview" id="home-today-list"></div>
+  </div>
+
+  <!-- Upcoming -->
+  <div class="home-section-group">
+    <div class="home-section-title-row">
+      <span class="home-section-title">Upcoming</span>
+      <button class="home-see-all" data-nav="upcoming">See all →</button>
+    </div>
+    <div class="home-task-preview" id="home-upcoming-list"></div>
+  </div>
+
+  <!-- Recent Tasks -->
+  <div class="home-section-group">
+    <div class="home-section-title-row">
+      <span class="home-section-title">Recent Tasks</span>
+      <button class="home-see-all" data-nav="inbox">See all →</button>
+    </div>
+    <div class="home-task-preview" id="home-recent-list"></div>
+  </div>
+
+</div>
+
+<script>
+  import { store } from '../lib/store';
+  import type { Priority } from '../lib/types';
+
+  function esc(str: string) {
+    return str.replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'<','>':'>',"'":'&#39;','"':'"'}[c]||c));
+  }
+
+  function priorityBadge(p: Priority) {
+    if (p === 'urgent') return `<span class="badge badge-urgent">💥 Urgent</span>`;
+    if (p === 'high') return `<span class="badge badge-high">🚨 High</span>`;
+    if (p === 'medium') return `<span class="badge badge-medium">🔥 Medium</span>`;
+    if (p === 'low') return `<span class="badge badge-low">⚡ Low</span>`;
+    return '';
+  }
+
+  function greeting() {
+    const h = new Date().getHours();
+    if (h < 12) return 'Good morning ☀️';
+    if (h < 18) return 'Good afternoon 🌤️';
+    return 'Good evening 🌙';
+  }
+
+  function renderHome() {
+    const f = store.getFilterState();
+    const section = document.getElementById('home-section');
+    const taskListSection = document.getElementById('task-list-section');
+    const analyticsSection = document.getElementById('analytics-section');
+    const inputWrap = document.getElementById('task-input-wrap');
+
+    const isHome = f.currentView === 'home';
+    if (section) section.classList.toggle('visible', isHome);
+    if (taskListSection) taskListSection.style.display = isHome ? 'none' : 'block';
+    if (analyticsSection) analyticsSection.classList.toggle('visible', isHome ? false : analyticsSection!.classList.contains('visible'));
+    if (inputWrap) inputWrap.style.display = isHome ? 'none' : 'block';
+
+    const stats = store.getStats();
+    const tasks = store.getTasks();
+    const cats = store.getCategories();
+    const today = new Date().toISOString().split('T')[0];
+
+    // Greeting
+    const greetingEl = document.getElementById('home-greeting');
+    if (greetingEl) greetingEl.textContent = greeting();
+
+    const setEl = (id: string, val: string) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setEl('home-streak', stats.currentStreak.toString());
+    setEl('home-rate', `${stats.completionRate}%`);
+    setEl('home-pending', stats.pendingTasks.toString());
+    setEl('home-today', stats.dueTodayCount.toString());
+    setEl('home-overdue', stats.overdueCount.toString());
+
+    const rateBar = document.getElementById('home-rate-bar');
+    if (rateBar) rateBar.style.width = `${stats.completionRate}%`;
+
+    // Shortcut counts
+    setEl('shortcut-inbox', tasks.filter(t => !t.completed).length.toString());
+    setEl('shortcut-today', tasks.filter(t => !t.completed && t.dueDate === today).length.toString());
+    setEl('shortcut-upcoming', tasks.filter(t => !t.completed && t.dueDate && t.dueDate > today).length.toString());
+    setEl('shortcut-completed', tasks.filter(t => t.completed).length.toString());
+    setEl('shortcut-analytics', tasks.length.toString());
+
+    // Grouped task previews
+    const todayTasks = tasks.filter(t => !t.completed && t.dueDate === today).sort((a,b) => (a.dueTime||'').localeCompare(b.dueTime||''));
+    const upcomingTasks = tasks.filter(t => !t.completed && t.dueDate && t.dueDate > today).sort((a,b) => (a.dueDate||'').localeCompare(b.dueDate||''));
+    const recentTasks = tasks.filter(t => !t.completed).sort((a,b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, 5);
+
+    renderTaskList('home-today-list', todayTasks, cats);
+    renderTaskList('home-upcoming-list', upcomingTasks.slice(0, 5), cats);
+    renderTaskList('home-recent-list', recentTasks, cats);
+  }
+
+  function renderTaskList(containerId: string, taskList: any[], cats: any[]) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    if (!taskList.length) {
+      container.innerHTML = `<div class="home-empty">Nothing here yet — add a task to get started!</div>`;
+      return;
+    }
+
+    container.innerHTML = '';
+    taskList.forEach(task => {
+      const cat = cats.find(c => c.id === task.categoryId);
+      const item = document.createElement('div');
+      item.className = 'home-task-item';
+      item.innerHTML = `
+        <button type="button" class="home-task-complete" data-id="${task.id}" title="Toggle complete">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" style="width:10px;height:10px;color:white;"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </button>
+        <div class="home-task-content">
+          <div class="home-task-title">${esc(task.title)}</div>
+          ${task.dueDate ? `<div class="home-task-date">${task.dueDate === new Date().toISOString().split('T')[0] ? 'Today' : task.dueDate}${task.dueTime ? ` · ${task.dueTime}` : ''}</div>` : ''}
+        </div>
+        <div class="home-task-meta">
+          ${cat ? `<span class="cat-dot" style="background:${cat.color};"></span>` : ''}
+          ${priorityBadge(task.priority)}
+        </div>
+      `;
+      item.querySelector('.home-task-complete')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        store.toggleTask(task.id);
+      });
+      item.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('open-task-modal', { detail: { taskId: task.id } }));
+      });
+      container.appendChild(item);
+    });
+  }
+
+  function navigate(view: string) {
+    store.setFilterState({ currentView: view as any, categoryId: null, selectedTag: null, searchQuery: '' });
+  }
+
+  // Navigation shortcuts
+  document.querySelectorAll('[data-nav]').forEach(el => {
+    el.addEventListener('click', () => navigate(el.getAttribute('data-nav')!));
+  });
+
+  store.subscribe(renderHome);
+  renderHome();
+</script>

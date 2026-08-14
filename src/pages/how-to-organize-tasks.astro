@@ -1,0 +1,95 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { SITE_NAME, articleJsonLd } from '../lib/seo';
+
+const title = 'How to Organize Daily Tasks: The Simple To Do List Method';
+const description =
+  'Learn how to organize daily tasks with a simple to do list app. Practical steps to plan your day, prioritize work, and use a daily planner without burnout.';
+
+const jsonLd = [
+  articleJsonLd({
+    headline: title,
+    description,
+    path: '/how-to-organize-tasks',
+  }),
+];
+---
+
+<ContentLayout
+  title={title}
+  description={description}
+  canonicalPath="/how-to-organize-tasks"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="content-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">/</span><span>How to Organize Tasks</span>
+    </nav>
+    <h1 class="content-title">How to Organize Daily Tasks</h1>
+    <p class="content-lead">
+      A calm, reliable method for organizing tasks that works for busy professionals and students — with a free
+      to do list app you can start using in under a minute.
+    </p>
+  </div>
+
+  <div class="content-body">
+    <div class="prose">
+      <h2>Start with a morning brain dump</h2>
+      <p>
+        Before you can organize daily tasks, you have to get them out of your head. Spend the first five minutes of
+        your day writing down everything that needs to happen — work deadlines, errands, follow-ups, personal goals.
+        Capture everything; you'll sort it next.
+      </p>
+
+      <h2>Move everything into one to do list</h2>
+      <p>
+        Scattered notes, sticky tabs, and open tabs in your head are a recipe for forgotten tasks. Keep a single
+        <strong>online to do list</strong> as your source of truth. A simple task manager app like Taskly keeps all of
+        your tasks in one place so nothing slips through the cracks.
+      </p>
+
+      <h2>Split tasks by category</h2>
+      <p>
+        Once everything is captured, group tasks into categories that match your life — Work, Personal, Projects,
+        Design. A daily planner that groups tasks this way helps you see at a glance where your energy is going and
+        makes it easier to plan your day.
+      </p>
+
+      <h2>Set due dates, not just lists</h2>
+      <p>
+        A to do list without dates is just a collection of good intentions. Assign each task a due date (and a time when
+        it matters). Then check Today to see exactly what needs your attention and Upcoming to plan the week without
+        surprises.
+      </p>
+
+      <h2>Break big tasks into subtasks</h2>
+      <p>
+        Overwhelming projects get avoided. Break large tasks into a checklist of subtasks — "Write draft," "Gather
+        feedback," "Publish" — and organize tasks one small step at a time. Each completed subtask builds momentum.
+      </p>
+
+      <h2>Review and tidy at the end of the day</h2>
+      <p>
+        Close your daily planner with a 60-second review: mark what's done, move what isn't, and set up tomorrow. This
+        habit keeps your task manager clean, reduces anxiety, and makes every morning easier to start.
+      </p>
+
+      <h2>Put the method into practice</h2>
+      <ol>
+        <li>Do a morning brain dump of every task on your mind.</li>
+        <li>Add them all to a free online to do list.</li>
+        <li>Assign categories and due dates.</li>
+        <li>Break large work into subtasks and prioritize what matters most.</li>
+        <li>Work from your Today view and check off tasks as you finish.</li>
+        <li>Review at the end of the day and plan tomorrow.</li>
+      </ol>
+
+      <div class="cta-band">
+        <h2>Start your free to do list</h2>
+        <p>Free to use, with a free account that keeps your tasks saved and synced.</p>
+        <a class="cta-button" href="/app">Open the task manager</a>
+      </div>
+    </div>
+  </div>
+</ContentLayout>

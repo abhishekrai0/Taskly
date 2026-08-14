@@ -1,0 +1,28 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d0d14"/>
+      <stop offset="1" stop-color="#1a1a2e"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.25" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.85" cy="0.8" r="0.8">
+      <stop offset="0" stop-color="#ec4899" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <g transform="translate(64 64)">
+    <rect width="48" height="48" rx="12" fill="url(#bg)"/>
+    <rect width="48" height="48" rx="12" fill="#7c3aed" fill-opacity="0.9"/>
+    <path d="M14 32l7 7 13-16" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <text x="124" y="150" font-family="Inter, Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#f0f0ff" letter-spacing="-1">Taskly</text>
+  <text x="64" y="360" font-family="Inter, Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#ffffff" letter-spacing="-2.5">Free Online Todo List</text>
+  <text x="64" y="436" font-family="Inter, Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#ffffff" letter-spacing="-2.5">&amp; Task Manager App</text>
+  <text x="66" y="500" font-family="Inter, Arial, Helvetica, sans-serif" font-size="26" fill="#a1a1c8" letter-spacing="-0.5">Organize daily tasks, priorities, and subtasks — with productivity analytics.</text>
+</svg>

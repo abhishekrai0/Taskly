@@ -1,0 +1,50 @@
+---
+---
+
+<div class="modal-overlay" id="shortcuts-modal">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-header">
+      <div class="modal-title">⌨️ Keyboard Shortcuts</div>
+      <button class="modal-close" id="close-shortcuts-modal">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-list">
+      <div class="shortcut-row">
+        <span class="shortcut-desc">Focus search bar</span>
+        <span class="shortcut-key">/</span>
+      </div>
+      <div class="shortcut-row">
+        <span class="shortcut-desc">New task input</span>
+        <span class="shortcut-key">N</span>
+      </div>
+      <div class="shortcut-row">
+        <span class="shortcut-desc">Close modal / clear search</span>
+        <span class="shortcut-key">Esc</span>
+      </div>
+      <div class="shortcut-row">
+        <span class="shortcut-desc">Set priority inline</span>
+        <span class="shortcut-key accent">!urgent !high !low</span>
+      </div>
+      <div class="shortcut-row">
+        <span class="shortcut-desc">Set due date to today</span>
+        <span class="shortcut-key accent">@today</span>
+      </div>
+      <div class="shortcut-row">
+        <span class="shortcut-desc">Open this cheat sheet</span>
+        <span class="shortcut-key">?</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('shortcuts-modal');
+  document.getElementById('close-shortcuts-modal')?.addEventListener('click', () => modal?.classList.remove('visible'));
+  modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('visible'); });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === '?' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      modal?.classList.toggle('visible');
+    }
+  });
+</script>

@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Log In — Taskly" description="Log in to your Taskly account." canonicalPath="/login">
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="auth-logo-link">
+        <div class="auth-logo">
+          <svg viewBox="0 0 76 65" xmlns="http://www.w3.org/2000/svg"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+        </div>
+        <span class="auth-logo-text">Taskly</span>
+      </a>
+
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Log in to your account to sync your tasks.</p>
+
+      <form id="login-form" class="auth-form">
+        <div class="auth-error" id="login-error" style="display:none;"></div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="login-email">Email</label>
+          <input class="auth-input" type="email" id="login-email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="login-password">Password</label>
+          <input class="auth-input" type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="auth-submit" id="login-btn">Log In</button>
+      </form>
+
+      <p class="auth-footer-text">
+        Don't have an account? <a href="/signup" class="auth-link">Sign up</a>
+      </p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { login, getCurrentUser } from '../lib/auth';
+
+  getCurrentUser().then(user => {
+    if (user) window.location.href = '/app';
+  });
+
+  const form = document.getElementById('login-form') as HTMLFormElement;
+  const errorEl = document.getElementById('login-error');
+  const btn = document.getElementById('login-btn') as HTMLButtonElement;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = (document.getElementById('login-email') as HTMLInputElement).value.trim();
+    const password = (document.getElementById('login-password') as HTMLInputElement).value;
+
+    if (!email || !password) {
+      if (errorEl) { errorEl.textContent = 'Please fill in all fields.'; errorEl.style.display = 'block'; }
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Logging in...';
+
+    const result = await login(email, password);
+    if (result.success) {
+      window.location.href = '/app';
+    } else {
+      if (errorEl) { errorEl.textContent = result.error || 'Login failed.'; errorEl.style.display = 'block'; }
+      btn.disabled = false;
+      btn.textContent = 'Log In';
+    }
+  });
+</script>
